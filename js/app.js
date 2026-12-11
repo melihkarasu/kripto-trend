@@ -10,6 +10,16 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
 
 let marketData = [];
 
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
         async function loadKripto() {
           try {
             const res = await fetch('/api/kripto/trend');
@@ -30,7 +40,7 @@ let marketData = [];
         function renderTrending(trending) {
           const box = document.getElementById('trending-container');
           if (trending.length === 0) {
-            box.innerHTML = '<span class="text-mistral-stone">Trend bulunamadı</span>';
+            box.innerHTML.textContent = "Yükleniyor...";
             return;
           }
 
